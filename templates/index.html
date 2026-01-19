@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US State Capitals Learning App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sticky-header">
+            <header>
+                <h1>Learn US State Capitals</h1>
+                <p class="subtitle">Discover capitals and why they were chosen</p>
+            </header>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('quiz')">Quiz Mode</button>
+                <button class="tab-btn" onclick="showTab('browse')">Browse All States</button>
+            </div>
+        </div>
+
+        <!-- Quiz Mode -->
+        <div id="quiz-mode" class="tab-content active">
+            <div class="quiz-container">
+                <div id="question-area">
+                    <h2 id="current-state"></h2>
+                    <p class="question-text">What is the capital of this state?</p>
+
+                    <div class="hint-section">
+                        <button onclick="getHint()" class="hint-btn" id="hint-btn">💡 Hint</button>
+                        <div id="hint-display" class="hint-display hidden"></div>
+                    </div>
+
+                    <div class="answer-area">
+                        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
+                        <button onclick="checkAnswer()">Submit</button>
+                        <button onclick="showAnswer()" class="secondary">Show Answer</button>
+                    </div>
+
+                    <div id="result-area" class="hidden">
+                        <div id="result-message"></div>
+                        <div id="capital-info" class="info-box">
+                            <h3>Capital: <span id="correct-capital"></span></h3>
+                            <h4>Why this capital?</h4>
+                            <p id="capital-reason"></p>
+                        </div>
+                        <button onclick="nextQuestion()" class="next-btn">Next State</button>
+                    </div>
+                </div>
+
+                <div class="score-area">
+                    <div class="score-box">
+                        <span class="score-label">Correct:</span>
+                        <span id="correct-count" class="score-value">0</span>
+                    </div>
+                    <div class="score-box">
+                        <span class="score-label">Total:</span>
+                        <span id="total-count" class="score-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Mode -->
+        <div id="browse-mode" class="tab-content">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search for a state..." onkeyup="filterStates()">
+            </div>
+            <div id="states-list" class="states-grid"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
